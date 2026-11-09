@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / editor
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+
+*.zip
+*.mp4
+*.avi
+
+# Model files
+# *.pt
+*.pth
+*.onnx
+laptop/best.pt
+
+# Environment / secrets
+.env
+
+# Results
+results/
+runs/

@@ -1,0 +1,22 @@
+# Model
+WEIGHTS = best.pt
+MODEL = best_ncnn_model
+IMGSZ = 416
+DEVICE = cpu
+
+# Input: picamera, 0 (USB webcam), or a video path like video.mp4
+SOURCE = picamera
+CAM_SIZE = (1280, 720)
+
+# Runtime
+N = 10
+SHOW = True
+SAVE_LOG = False
+LOG_PATH = violations.csv
+
+# Detection thresholds
+THRESHOLD = 0.5
+CLASS_THRESHOLD = {"goggles": 0.35, "gloves": 0.35, "shoes": 0.35}
+
+# PPE items required per person
+REQUIRED = {"pants": 1, "goggles": 1, "lab coat": 1, "gloves": 2, "shoes": 2}

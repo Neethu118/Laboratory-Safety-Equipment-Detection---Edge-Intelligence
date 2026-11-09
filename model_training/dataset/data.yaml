@@ -1,0 +1,11 @@
+path: /kaggle/working/dataset_split
+train: train/images
+val: valid/images
+
+names:
+  0: person
+  1: goggles
+  2: lab coat
+  3: pants
+  4: gloves
+  5: shoes
