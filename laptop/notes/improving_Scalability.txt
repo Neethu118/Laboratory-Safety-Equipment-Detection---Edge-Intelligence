@@ -1,0 +1,40 @@
+1. How can you improve the scalability of your Raspberry Pi?
+There are several approaches.
+A. Software optimization
+This is usually the first thing to try because it doesn't require buying new hardware.
+Technique	How it helps
+Reduce image resolution	Reduces the amount of data processed per frame.
+Reduce FPS	Reduces the number of frames the processor must handle.
+Use lightweight ML models	Reduces CPU/RAM requirements.
+Quantization	Reduces model size and potentially inference cost.
+Batch processing	Processes multiple inputs together where supported and beneficial.
+Multithreading	Allows independent tasks to execute concurrently.
+Efficient memory management	Avoids unnecessary memory allocation and copying.
+Process only necessary data	Avoids performing unnecessary computations.
+
+For example, suppose you are running YOLO on a camera.
+
+Instead of processing every frame at 30 FPS, you could process every second or third frame.
+
+This reduces the computational workload, although it may affect detection accuracy or tracking performance.
+B. Distribute the workload
+Instead of making one Raspberry Pi do everything, divide the tasks.
+
+For example:
+- Raspberry Pi 1: Camera acquisition and vehicle detection.
+- Raspberry Pi 2: Another camera and vehicle detection.
+- Central server: Aggregation, storage and analytics.
+This is called horizontal scaling.
+C. Improve storage and networking
+You can:
+- Use an SSD instead of relying exclusively on a microSD card, if supported.
+- Use Ethernet instead of Wi-Fi where stable bandwidth is important.
+- Avoid storing unnecessary raw video locally.
+- Transmit processed information instead of entire video streams.
+D. Upgrade hardware
+If the software optimizations aren't sufficient, you may need:
+- A more powerful Raspberry Pi.
+- A model with more RAM.
+- An external accelerator, where compatible.
+- Multiple Raspberry Pis.
+The important point is that scalability improvements don't always require hardware upgrades.

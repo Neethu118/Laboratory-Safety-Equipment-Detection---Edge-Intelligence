@@ -7,6 +7,7 @@ from ultralytics import YOLO
 from functions import draw_detections, draw_hud, count_classes, show, init_window
 from ppe_check import check_people, draw_people, draw_banner
 from gate import update, draw_gate, lock_door
+import uplink, gate_events, device_health
 
 MODEL = "best.pt"
 SOURCE = "video.mp4"   # use 0 for webcam
@@ -49,14 +50,16 @@ if SHOW:
 
 log_file = open(LOG_PATH, "w", newline="")
 log = csv.writer(log_file)
-log.writerow(["frame", "time_s", "mode", "people_at_door", "missing"])
+log.writerow(["frame", "time_s", "mode", "people_at_door", "reason", "missing"])
 
 frame_idx = 0
 dets, people = [], []
 mode, missing = "IDLE", []
 proc_fps = 0.0
 prev = time.time()
-
+GATE_REASONS = {"one person at a time", "full body not visible"}
+uplink.start()
+device_health.start()
 try:
     while True:
         ok, frame = cap.read()
@@ -65,12 +68,17 @@ try:
 
         inferred = frame_idx % N == 0
         if inferred:
+            t0 = time.time()
             result = model.predict(frame, conf=MODEL_CONF, imgsz=IMGSZ, device=DEVICE, verbose=False)[0]
+            device_health.record_inference((time.time() - t0) * 1000)
             dets = get_detections(result)
             people = check_people(dets)
             mode, missing, n_near = update(people, w, h, time.time())
+            gate_events.track(mode, missing, n_near)
             if mode != "IDLE":
-                log.writerow([frame_idx, f"{frame_idx / fps_src:.2f}", mode, n_near, "; ".join(missing)])
+                reason = "; ".join(m for m in missing if m in GATE_REASONS)
+                ppe = "; ".join(m for m in missing if m not in GATE_REASONS)
+                log.writerow([frame_idx, f"{frame_idx / fps_src:.2f}", mode, n_near, reason, ppe])
 
         draw_detections(frame, [d for d in dets if d[1] != "person"])
         draw_people(frame, people)
@@ -79,6 +87,7 @@ try:
 
         now = time.time()
         proc_fps = 0.9 * proc_fps + 0.1 / max(now - prev, 1e-6)
+        device_health.record_fps(proc_fps)
         prev = now
         draw_hud(frame, frame_idx, total_frames, fps_src, proc_fps, N, inferred, THRESHOLD, count_classes(dets))
 
@@ -88,6 +97,8 @@ try:
         frame_idx += 1
 finally:
     lock_door()        # always end locked, even on a crash or quit
+    device_health.stop()
+    uplink.stop()
     cap.release()
     out.release()
     log_file.close()

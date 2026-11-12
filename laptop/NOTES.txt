@@ -1,6 +1,7 @@
-check if full perosn visiblle
-check for the bigger person box full visiblle
+check if full perosn visiblle - DONE
+check for the bigger person box full visiblle - IGNORE
 collect code and periodically update to server and delete It from edge device
+scalability ?
 
 POSSIBLE SOFTWARE COMPONENTS
 1. DATA Acquisition SOFTWARE
@@ -23,6 +24,13 @@ If you are asked to design an edge device, the essential considerations are:
 6. Latency: Can it process data quickly enough?
 7. Security: Is the device protected against unauthorized access?
 8. Reliability: Can it operate continuously in its deployment environment?
+
+You should also conduct workload tests:
+1. Run your application with one camera.
+2. Record CPU usage, RAM usage and processing latency.
+3. Increase the number of input streams or processing tasks.
+4. Record the same measurements.
+5. Identify when performance starts deteriorating.
 
 
 NOTE:

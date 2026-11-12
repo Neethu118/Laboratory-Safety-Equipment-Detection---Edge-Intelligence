@@ -1,0 +1,25 @@
+# Check firewall status
+sudo ufw status
+
+# Check SSH service
+sudo systemctl status ssh
+
+# Check currently logged-in users
+who
+
+# Check user permissions
+ls -l
+
+# Check listening network ports
+sudo ss -tulnp
+
+# Check operating system updates
+sudo apt update
+
+# Check available upgrades
+apt list --upgradable
+
+
+NOTE:
+
+1. HTTPS uses TLS encryption to protect data in transit. You should also implement authentication, such as an API token.
