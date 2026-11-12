@@ -1,0 +1,46 @@
+check if full perosn visiblle
+check for the bigger person box full visiblle
+collect code and periodically update to server and delete It from edge device
+
+POSSIBLE SOFTWARE COMPONENTS
+1. DATA Acquisition SOFTWARE
+2. communication protocols
+3. data preprocessing - Cleans, transforms and prepares incoming data.(is it needed for ours?)
+4. Security mechanisms	Provides authentication, encryption and secure communication.
+5. Device management	Handles monitoring, software updates and error logging.
+6. Local database/cache: Stores temporary data when internet connectivity is unavailable.
+7. Cloud connectivity: Sends selected processed data to a central server.
+8. Remote monitoring: Allows administrators to monitor device health and performance.
+
+
+What are the most important things?
+If you are asked to design an edge device, the essential considerations are:
+1. Computational capability: Is the processor powerful enough for the workload?
+2. Memory: Does it have enough RAM to run the application and models?
+3. Storage: Is there enough local storage?
+4. Connectivity: Can it communicate with sensors and other devices?
+5. Power consumption: Can it operate within the available power budget?
+6. Latency: Can it process data quickly enough?
+7. Security: Is the device protected against unauthorized access?
+8. Reliability: Can it operate continuously in its deployment environment?
+
+
+NOTE:
+
+1. MIN_PERSON_AREA = 0.15: The choice is made by the 15% area rule in people_near_door:
+
+Only one person’s box covers at least 15% of the frame: that person is checked, and the other is ignored as too far away.
+Two or more boxes pass the 15% test: nobody is checked. The bar shows “one person at a time” and the history gets a False, so nobody can be granted until only one person is near the door.
+If you’d rather have it pick the largest person and ignore the rest, change near to [max(near, key=lambda p: (p["box"][2]-p["box"][0]) * (p["box"][3]-p["box"][1]))] before the len(near) > 1 check.
+
+2. ACCEPT_RATIO = 0.6: the door doesn’t decide on a single frame. It keeps the last WINDOW = 10 inference results, each marked True (compliant) or False. Access is granted only when the window is full and at least 60% of those results are True, i.e. 6 of 10. This smooths out detector flicker, so one missed glove detection doesn’t deny a compliant person, and one lucky frame doesn’t admit a non-compliant one. Raise it for stricter checks, lower it for more tolerance. Note that failed frames from “one person at a time” or “full body not visible” also count as False.
+
+3. MIN_ASPECT = 1.3 : the minimum height/width ratio of the person’s box. A standing person’s box is much taller than wide (roughly 2 to 3 times), so a ratio below 1.3 suggests the box is cropped, for example only the upper body is visible, or the person is crouching or heavily occluded. It’s a rough proxy for “full body”, used alongside the edge-margin check. Lower it if crouching or bag-carrying people get rejected, and raise it if cropped people slip through.
+
+4. UNLOCK_SECONDS = 5 is how long the door stays unlocked after access is granted.
+
+When the check passes, update() calls unlock_door(), switches to GRANTED, and sets s["until"] = now + 5. While in GRANTED mode, no one is checked. Once 5 seconds pass, lock_door() runs and the state returns to IDLE, with the history cleared so the next person starts fresh.  Make it longer if people need more time to get through, or shorter to reduce the tailgating window. Note that it uses real clock time (time.time()), so with a video file that plays faster or slower than real time, 5 seconds won’t match the video’s own timeline.
+
+5. Complaince is checked every 60% of the frames and not the individual items. need to decide if individual items or full Complaince check for 60% of the frames 
+
+6. MIN_IOU is the minimum overlap between the person’s box in the current check and in the previous check. If the overlap falls below it, the system assumes it’s a different person and clears the history.

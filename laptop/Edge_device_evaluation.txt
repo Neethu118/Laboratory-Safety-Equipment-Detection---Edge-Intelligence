@@ -1,0 +1,22 @@
+Edge device evaluation
+0/14 checked
+
+
+
+Hardware
+[ ] Does it have a suitable processor?
+[ ] Is there sufficient RAM?
+[ ] Does it have sufficient writable storage?
+[ ] Are the required camera/sensor interfaces available?
+[ ] Does it have Ethernet/Wi-Fi/cellular connectivity if required?
+Software
+[ ] Does it have a suitable operating system?
+[ ] Are the required device drivers available?
+[ ] Can the required programming libraries be installed?
+[ ] Can the required AI/ML models run on it?
+Communication and deployment
+[ ] Can it communicate with other devices?
+[ ] Can it transmit data to a server?
+[ ] Can it operate without internet connectivity if necessary?
+[ ] Does it have sufficient power and cooling for continuous operation?
+[ ] Are security, monitoring and recovery mechanisms available?

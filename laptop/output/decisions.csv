@@ -1,0 +1,6 @@
+frame,time_s,mode,people_at_door,missing
+0,0.00,CHECKING,1,goggles 0/1; gloves 0/2; shoes 0/2
+5,0.17,CHECKING,2,one person at a time
+10,0.33,CHECKING,2,one person at a time
+15,0.50,CHECKING,2,one person at a time
+20,0.67,CHECKING,2,one person at a time

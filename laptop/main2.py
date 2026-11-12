@@ -10,7 +10,7 @@ from gate import update, draw_gate, lock_door
 
 MODEL = "best.pt"
 SOURCE = "video.mp4"   # use 0 for webcam
-OUTPUT_DIR = r"C:\Users\Admin\Desktop\SEM 7\Edge intelligence\basic_system\output"
+OUTPUT_DIR = "output"
 OUTPUT = os.path.join(OUTPUT_DIR, "gate.mp4")
 LOG_PATH = os.path.join(OUTPUT_DIR, "decisions.csv")
 IMGSZ = 960

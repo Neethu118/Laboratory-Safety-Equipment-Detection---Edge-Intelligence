@@ -6,11 +6,20 @@ WINDOW = 10               # inference results considered per decision
 ACCEPT_RATIO = 0.6        # fraction of the window that must be fully compliant; tune on real footage
 MIN_PERSON_AREA = 0.15    # person box must cover >= 15% of the frame to count as "at the door"
 UNLOCK_SECONDS = 5
+EDGE_MARGIN = 0.01   # fraction of the frame the box must stay away from every edge
+MIN_ASPECT = 1.3     # min box height/width; tune on real footage
+MIN_IOU = 0.3 
 
 MODE_COLORS = {"IDLE": (120, 120, 120), "CHECKING": (0, 165, 255), "GRANTED": (0, 200, 0)}
 
-state = {"mode": "IDLE", "history": deque(maxlen=WINDOW), "until": 0.0}
+state = {"mode": "IDLE", "history": deque(maxlen=WINDOW), "until": 0.0, "last_box": None}
 
+def iou(a, b):
+    ix1, iy1 = max(a[0], b[0]), max(a[1], b[1])
+    ix2, iy2 = min(a[2], b[2]), min(a[3], b[3])
+    inter = max(ix2 - ix1, 0) * max(iy2 - iy1, 0)
+    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter
+    return inter / max(union, 1)
 
 def unlock_door():
     print("DOOR UNLOCKED")    # replace with the GPIO / relay call on the device
@@ -28,6 +37,11 @@ def people_near_door(people, frame_w, frame_h):
             near.append(p)
     return near
 
+def is_full_body(box, frame_w, frame_h):
+    x1, y1, x2, y2 = box
+    mx, my = frame_w * EDGE_MARGIN, frame_h * EDGE_MARGIN
+    inside = x1 >= mx and y1 >= my and x2 <= frame_w - mx and y2 <= frame_h - my
+    return inside and (y2 - y1) / max(x2 - x1, 1) >= MIN_ASPECT
 
 def update(people, frame_w, frame_h, now):
     """Call once per inference with the output of check_people.
@@ -39,18 +53,32 @@ def update(people, frame_w, frame_h, now):
             lock_door()
             s["mode"] = "IDLE"
             s["history"].clear()
+            s["last_box"] = None
         return s["mode"], [], 0
 
     near = people_near_door(people, frame_w, frame_h)
     if not near:
         s["mode"] = "IDLE"
         s["history"].clear()
+        s["last_box"] = None
         return "IDLE", [], 0
 
     s["mode"] = "CHECKING"
     if len(near) > 1:
-        s["history"].append(False)
+        s["history"].clear()
+        s["last_box"] = None
         return "CHECKING", ["one person at a time"], len(near)
+
+    box = near[0]["box"]
+    if not is_full_body(box, frame_w, frame_h):
+        s["history"].clear()
+        s["last_box"] = None
+        return "CHECKING", ["full body not visible"], 1
+
+    # a different person has stepped in: don't inherit the previous person's results
+    if s["last_box"] is not None and iou(box, s["last_box"]) < MIN_IOU:
+        s["history"].clear()
+    s["last_box"] = box
 
     s["history"].append(near[0]["ok"])
     if len(s["history"]) == WINDOW and sum(s["history"]) / WINDOW >= ACCEPT_RATIO:

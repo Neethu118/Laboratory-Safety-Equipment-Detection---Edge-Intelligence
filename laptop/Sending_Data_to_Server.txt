@@ -1,0 +1,31 @@
+Consider this workflow:
+1. A sensor collects temperature readings.
+2. The edge device receives the readings.
+3. It processes the data locally.
+4. It saves selected readings in a local CSV file.
+5. It sends processed information to a cloud server using MQTT or HTTPS.
+6. The cloud server stores the information in a database.
+7. A dashboard retrieves the information for visualization.
+
+For example, your Python code could send information to a server using HTTP:
+import requests
+data = {
+    "temperature": 28.5,
+    "humidity": 65
+}
+response = requests.post(
+    "https://example.com/api/sensor-data",
+    json=data
+)
+print(response.status_code)
+
+
+For this to work, the edge device needs:
+- A network interface (Ethernet, Wi-Fi, cellular, etc.).
+- Network connectivity and appropriate configuration.
+- The necessary communication libraries.
+- The server's address and API endpoint.
+- Authentication credentials, if required.
+The server must also have an application/API capable of receiving the data.
+
+Important: Installing the requests Python library doesn't automatically give the device internet connectivity. The physical network interface and network configuration must support it.
