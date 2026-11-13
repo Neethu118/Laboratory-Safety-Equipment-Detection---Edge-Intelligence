@@ -1,0 +1,101 @@
+frame,time_s,mode,people_in_view,reason,missing
+0,0.00,CHECKING,1,,goggles 0/1; gloves 0/2; shoes 0/2
+5,0.17,CHECKING,2,one person at a time,
+10,0.33,CHECKING,2,one person at a time,
+15,0.50,CHECKING,2,one person at a time,
+20,0.67,CHECKING,2,one person at a time,
+25,0.84,CHECKING,1,,lab coat 0/1; gloves 0/2; shoes 0/2
+30,1.00,CHECKING,2,one person at a time,
+35,1.17,CHECKING,2,one person at a time,
+40,1.34,CHECKING,1,full body not visible,lab coat 0/1; gloves 0/2; shoes 0/2
+45,1.50,CHECKING,1,full body not visible,lab coat 0/1; gloves 0/2; shoes 0/2
+50,1.67,CHECKING,1,full body not visible,lab coat 0/1; gloves 0/2; shoes 0/2
+55,1.84,CHECKING,1,full body not visible,lab coat 0/1; gloves 0/2; shoes 0/2
+60,2.00,CHECKING,1,,lab coat 0/1; gloves 0/2; shoes 0/2
+65,2.17,CHECKING,1,,lab coat 0/1; gloves 0/2; shoes 0/2
+70,2.34,CHECKING,2,one person at a time,
+75,2.51,CHECKING,2,one person at a time,
+100,3.34,CHECKING,1,,lab coat 0/1; gloves 0/2; shoes 0/2
+105,3.51,CHECKING,1,,lab coat 0/1; gloves 0/2; shoes 0/2
+110,3.68,CHECKING,1,,lab coat 0/1; gloves 0/2; shoes 0/2
+115,3.84,CHECKING,1,full body not visible,lab coat 0/1; gloves 0/2; shoes 0/2
+120,4.01,CHECKING,2,one person at a time,
+125,4.18,CHECKING,2,one person at a time,
+130,4.34,CHECKING,1,,lab coat 0/1; gloves 0/2; shoes 0/2
+135,4.51,CHECKING,1,full body not visible,lab coat 0/1; gloves 0/2; shoes 0/2
+140,4.68,CHECKING,1,full body not visible,lab coat 0/1; gloves 0/2; shoes 0/2
+145,4.84,CHECKING,1,full body not visible,lab coat 0/1; gloves 0/2; shoes 0/2
+150,5.01,CHECKING,1,full body not visible,lab coat 0/1; gloves 0/2; shoes 0/2
+155,5.18,CHECKING,1,full body not visible,lab coat 0/1; gloves 0/2; shoes 0/2
+160,5.35,CHECKING,1,full body not visible,pants 0/1; lab coat 0/1; gloves 0/2; shoes 0/2
+165,5.51,CHECKING,1,full body not visible,pants 0/1; goggles 0/1; lab coat 0/1; gloves 0/2; shoes 0/2
+170,5.68,CHECKING,1,,pants 0/1; goggles 0/1; lab coat 0/1; gloves 0/2; shoes 0/2
+175,5.85,CHECKING,1,full body not visible,goggles 0/1; lab coat 0/1; gloves 0/2; shoes 0/2
+180,6.01,CHECKING,1,full body not visible,goggles 0/1; lab coat 0/1; gloves 0/2; shoes 0/2
+185,6.18,CHECKING,1,full body not visible,goggles 0/1; lab coat 0/1; gloves 0/2; shoes 0/2
+190,6.35,CHECKING,1,full body not visible,goggles 0/1; lab coat 0/1; gloves 0/2; shoes 0/2
+195,6.52,CHECKING,1,,goggles 0/1; lab coat 0/1; gloves 0/2; shoes 0/2
+200,6.68,CHECKING,1,full body not visible,goggles 0/1; lab coat 0/1; gloves 0/2; shoes 0/2
+205,6.85,CHECKING,1,,goggles 0/1; lab coat 0/1; gloves 0/2; shoes 0/2
+210,7.02,CHECKING,2,one person at a time,
+215,7.18,CHECKING,2,one person at a time,
+220,7.35,CHECKING,2,one person at a time,
+225,7.52,CHECKING,2,one person at a time,
+230,7.68,CHECKING,2,one person at a time,
+235,7.85,CHECKING,2,one person at a time,
+240,8.02,CHECKING,2,one person at a time,
+245,8.19,CHECKING,2,one person at a time,
+250,8.35,CHECKING,2,one person at a time,
+255,8.52,CHECKING,2,one person at a time,
+260,8.69,CHECKING,2,one person at a time,
+265,8.85,CHECKING,2,one person at a time,
+270,9.02,CHECKING,2,one person at a time,
+275,9.19,CHECKING,1,full body not visible,pants 0/1; goggles 0/1; gloves 0/2; shoes 0/2
+280,9.36,CHECKING,2,one person at a time,
+285,9.52,CHECKING,2,one person at a time,
+290,9.69,CHECKING,2,one person at a time,
+295,9.86,CHECKING,2,one person at a time,
+300,10.02,CHECKING,2,one person at a time,
+305,10.19,CHECKING,2,one person at a time,
+310,10.36,CHECKING,2,one person at a time,
+315,10.52,CHECKING,2,one person at a time,
+320,10.69,CHECKING,2,one person at a time,
+325,10.86,CHECKING,2,one person at a time,
+330,11.03,CHECKING,2,one person at a time,
+335,11.19,CHECKING,2,one person at a time,
+340,11.36,CHECKING,2,one person at a time,
+345,11.53,CHECKING,2,one person at a time,
+350,11.69,CHECKING,2,one person at a time,
+355,11.86,CHECKING,2,one person at a time,
+360,12.03,CHECKING,2,one person at a time,
+365,12.20,CHECKING,2,one person at a time,
+370,12.36,CHECKING,2,one person at a time,
+375,12.53,CHECKING,2,one person at a time,
+380,12.70,CHECKING,2,one person at a time,
+385,12.86,CHECKING,2,one person at a time,
+390,13.03,CHECKING,1,,lab coat 0/1; gloves 0/2; shoes 0/2
+395,13.20,CHECKING,2,one person at a time,
+400,13.36,CHECKING,1,,lab coat 0/1; gloves 0/2; shoes 0/2
+405,13.53,CHECKING,1,,lab coat 0/1; gloves 0/2; shoes 0/2
+410,13.70,CHECKING,1,,lab coat 0/1; gloves 0/2; shoes 0/2
+415,13.87,CHECKING,1,,lab coat 0/1; gloves 0/2; shoes 0/2
+420,14.03,CHECKING,1,,lab coat 0/1; gloves 0/2; shoes 0/2
+425,14.20,CHECKING,2,one person at a time,
+430,14.37,CHECKING,2,one person at a time,
+435,14.53,CHECKING,2,one person at a time,
+440,14.70,CHECKING,2,one person at a time,
+445,14.87,CHECKING,2,one person at a time,
+450,15.04,CHECKING,2,one person at a time,
+455,15.20,CHECKING,2,one person at a time,
+460,15.37,CHECKING,2,one person at a time,
+465,15.54,CHECKING,1,,lab coat 0/1; gloves 0/2; shoes 0/2
+470,15.70,CHECKING,1,,lab coat 0/1; gloves 0/2; shoes 0/2
+475,15.87,CHECKING,1,,lab coat 0/1; gloves 0/2; shoes 0/2
+480,16.04,CHECKING,2,one person at a time,
+485,16.20,CHECKING,2,one person at a time,
+490,16.37,CHECKING,2,one person at a time,
+495,16.54,CHECKING,2,one person at a time,
+500,16.71,CHECKING,2,one person at a time,
+505,16.87,CHECKING,2,one person at a time,
+510,17.04,CHECKING,2,one person at a time,
+515,17.21,CHECKING,2,one person at a time,

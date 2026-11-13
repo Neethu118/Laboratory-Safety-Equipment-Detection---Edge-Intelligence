@@ -2,6 +2,7 @@ check if full perosn visiblle - DONE
 check for the bigger person box full visiblle - IGNORE
 collect code and periodically update to server and delete It from edge device
 scalability ?
+maybe remove the full body not visible one since it will anyway result in a violation
 
 POSSIBLE SOFTWARE COMPONENTS
 1. DATA Acquisition SOFTWARE
@@ -31,6 +32,15 @@ You should also conduct workload tests:
 3. Increase the number of input streams or processing tasks.
 4. Record the same measurements.
 5. Identify when performance starts deteriorating.
+
+need to check if these are there
+Available from the pipeline with little extra work
+Access events: granted, denied, door unlocked and locked times, and how long the check took before the grant.
+Per-person compliance: which items were present, plus the detection confidences and box coordinates.
+Aggregates: compliance rate per hour or day, the most frequently missing item, and the number of entries.
+Device health: processing FPS, inference time per frame, the device ID, and CPU/GPU load or temperature.
+Add a unique ID per check session so the server can group the events of one entry attempt.
+Buffer events locally and retry, so a network drop doesn’t lose logs. The door decision must never wait on the server. - door to be considered
 
 
 NOTE:

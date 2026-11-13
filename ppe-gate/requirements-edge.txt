@@ -1,0 +1,4 @@
+ultralytics
+opencv-python
+psutil
+# torch is installed with ultralytics; on a Raspberry Pi follow the Ultralytics Pi guide

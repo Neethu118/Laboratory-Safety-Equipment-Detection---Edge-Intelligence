@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+data/
+node_modules/
+web/dist/
+edge/logs/
+edge/uplink_queue.db*
+edge/device_config.py
+*.mp4
+*.avi
+.vscode/
+best.pt
