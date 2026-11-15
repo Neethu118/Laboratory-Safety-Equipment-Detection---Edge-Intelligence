@@ -1,3 +1,4 @@
+
 ultralytics
 opencv-python
 numpy
@@ -7,3 +8,7 @@ seaborn
 scikit-learn
 tqdm
 PyYAML
+
+# ONNX export, inference and INT8 quantization
+onnx
+onnxruntime
