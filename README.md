@@ -450,3 +450,75 @@ The preliminary experiment achieved approximately **73.53% reduction in ONNX mod
 The quantization workflow and supporting scripts have been developed without modifying the existing training, detection, or Raspberry Pi implementation.
 
 The final model must be retrained using the completed team dataset, and the quantization workflow must then be repeated. Accuracy preservation and edge-device performance have not yet been established.
+
+## INT8 ONNX Integration with the Existing PPE Detection Application
+
+### Overview
+
+The existing PPE detection application was modified to support the quantized INT8 ONNX model instead of the previously used NCNN model.
+
+The objective is to retain the existing application pipeline, including:
+- Camera input using Picamera2
+- Object detection
+- Bounding-box processing
+- Person-wise PPE compliance checking
+- Violation visualization and HUD
+- Optional CSV logging
+
+Only the model-loading and inference backend configuration has been changed.
+
+### Model Configuration
+
+The application uses:
+
+- Model: `best_int8.onnx`
+- Input size: 416 × 416
+- Execution provider: ONNX Runtime CPUExecutionProvider
+- Device: CPU
+
+The model path is resolved relative to the directory containing `main.py`, allowing the application to be launched from different working directories.
+
+### Changes to main.py
+
+The previous implementation automatically exported an NCNN model when the configured model directory was unavailable.
+
+This NCNN-specific export logic was replaced with:
+- Validation of the INT8 ONNX model file.
+- Loading through `YOLO(MODEL, task="detect")`.
+- Path resolution relative to `main.py`.
+
+The existing detection conversion and PPE checking functions were retained.
+
+### Verification Performed
+
+The following tests were completed on Windows:
+
+1. INT8 ONNX model loading through Ultralytics.
+2. ONNX Runtime inference using CPUExecutionProvider.
+3. Object detection on an original calibration image.
+4. Compatibility testing of the `get_detections()` function.
+5. Compatibility testing of the existing `check_people()` function.
+6. Verification that the updated `main.py` successfully loads the INT8 model.
+
+### Current Limitations
+
+The current tests establish software compatibility on Windows, not deployment performance on Raspberry Pi.
+
+The following tests are still pending:
+
+- INT8 ONNX inference on Raspberry Pi.
+- Integration with the existing Picamera2 wide-angle camera.
+- Live video detection and PPE visualization.
+- Raspberry Pi inference latency and FPS measurements.
+- Memory and resource utilization.
+- Detection accuracy evaluation using the finalized, corrected dataset.
+
+The current calibration dataset contains annotation issues, particularly for lab coat detections. Therefore, the preliminary detection results should not be interpreted as final model accuracy.
+
+### Next Steps
+
+1. Verify ONNX Runtime compatibility on Raspberry Pi.
+2. Test the INT8 model with the existing Picamera2 camera pipeline.
+3. Measure inference performance on the target hardware.
+4. Compare FP32 and INT8 detection results using the finalized dataset.
+5. Evaluate whether additional optimization is required for edge deployment.

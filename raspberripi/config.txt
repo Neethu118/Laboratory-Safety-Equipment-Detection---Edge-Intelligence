@@ -1,6 +1,6 @@
 # Model
 WEIGHTS = best.pt
-MODEL = best_ncnn_model
+MODEL = best_int8.onnx
 IMGSZ = 416
 DEVICE = cpu
 
