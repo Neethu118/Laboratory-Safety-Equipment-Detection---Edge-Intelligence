@@ -1,0 +1,17 @@
+# Training and compression (run on a PC / Kaggle)
+ultralytics==8.4.214
+torch-pruning
+onnx
+onnxruntime
+onnxslim
+opencv-python
+numpy
+
+# Raspberry Pi deployment (install on the Pi, see deployment/raspberry_pi/README.md)
+# ultralytics
+# onnxruntime
+# opencv-python
+# numpy
+# gpiozero
+# lgpio
+# picamera2 is installed with: sudo apt install python3-picamera2
