@@ -36,9 +36,6 @@ dataset/
 datasets/
 dataset_split/
 data/
-*.jpg
-*.jpeg
-*.png
 *.bmp
 *.webp
 
